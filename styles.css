@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Sistemas Digitales — Estilos Personalizados (Mobile-First + iOS + Squarespace)
+   ========================================================================== */
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Zonas seguras para iPhone con notch / Dynamic Island / barra inferior */
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Ocultar barra de scroll en filtros horizontales táctiles */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Efecto acrílico / cristal iOS */
+.ios-glass {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.dark .ios-glass {
+  background: rgba(28, 28, 30, 0.84);
+}
+
+/* Marco del logo central en el Hero */
+.hero-logo-frame {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease;
+}
+
+@media (hover: hover) {
+  .hero-logo-frame:hover {
+    transform: scale(1.04);
+  }
+}
+
+.dark .hero-logo-frame {
+  box-shadow: 0 14px 34px rgba(0, 122, 255, 0.18),
+              0 4px 14px rgba(0, 0, 0, 0.65);
+}
+
+/* Transición fluida para las tarjetas Bento */
+.bento-card {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.35s ease;
+}
+
+@media (hover: hover) {
+  .bento-card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* Indicador deslizante del iOS Segmented Control */
+.segment-pill {
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+              width 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Espaciado tipográfico editorial estilo Squarespace */
+.editorial-title {
+  letter-spacing: -0.03em;
+}
+/* Degradado indicador de desplazamiento lateral según el tema */
+.scroll-cue-light {
+  background: linear-gradient(to left, #ffffff 35%, rgba(255, 255, 255, 0) 100%);
+}
+
+.dark .scroll-cue-light {
+  background: linear-gradient(to left, #000000 35%, rgba(0, 0, 0, 0) 100%);
+}
