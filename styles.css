@@ -5,7 +5,7 @@
 html,
 body {
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -14,7 +14,7 @@ body {
   transition: background-color 0.35s ease, color 0.35s ease;
 }
 
-/* Zonas seguras para iPhone con notch / Dynamic Island / barra inferior */
+/* Zonas seguras para teléfonos con notch / Dynamic Island / barra inferior */
 .safe-top {
   padding-top: env(safe-area-inset-top, 0px);
 }
@@ -80,10 +80,6 @@ body {
               width 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* Espaciado tipográfico editorial estilo Squarespace */
-.editorial-title {
-  letter-spacing: -0.03em;
-}
 /* Degradado indicador de desplazamiento lateral según el tema */
 .scroll-cue-light {
   background: linear-gradient(to left, #ffffff 35%, rgba(255, 255, 255, 0) 100%);
@@ -91,4 +87,17 @@ body {
 
 .dark .scroll-cue-light {
   background: linear-gradient(to left, #000000 35%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* Ajuste limpio de palabras largas dentro de las 3 columnas móviles */
+.card-title-wrap {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Espaciado tipográfico editorial estilo Squarespace */
+.editorial-title {
+  letter-spacing: -0.03em;
 }
